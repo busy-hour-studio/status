@@ -3,6 +3,9 @@ owner: busy-hour-studio # Your GitHub organization or username, where this repos
 repo: status # The name of this repository
 user-agent: busyhour-status
 
+workflowSchedule:
+  uptime: "*/30 * * * *"
+
 sites:
   - name: BusyHour API
     url: https://api.busyhour.id/healthz/live
