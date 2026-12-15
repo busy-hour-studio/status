@@ -4,7 +4,7 @@ repo: status # The name of this repository
 user-agent: busyhour-status
 
 workflowSchedule:
-  uptime: "*/30 * * * *"
+  uptime: "*/10 * * * *"
 
 sites:
   - name: BusyHour API

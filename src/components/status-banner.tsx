@@ -41,8 +41,8 @@ export function StatusBanner({
             </h1>
             <p className="mt-1 text-xs text-muted-foreground">
               {lastUpdated
-                ? `Checked ${lastUpdated.toLocaleTimeString()} · Automated probe every 30 min`
-                : "Automated probe every 30 min"}
+                ? `Checked ${lastUpdated.toLocaleTimeString()} · Automated probe every 10 min`
+                : "Automated probe every 10 min"}
             </p>
           </div>
         </div>

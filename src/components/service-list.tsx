@@ -1,7 +1,6 @@
 import { ExternalLink } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import {
-  displayUrl,
   GRAPH_BASE_URL,
   GRAPH_RANGES,
   type GraphRange,
@@ -31,7 +30,6 @@ export function ServiceList({ sites, loading }: ServiceListProps): ReactNode {
           {sites.map((site) => {
             const isUp = site.status === "up";
             const isExpanded = expandedSlug === site.slug;
-            const publicUrl = displayUrl(site.url);
 
             return (
               <div key={site.slug} className="surface overflow-hidden">
@@ -47,7 +45,7 @@ export function ServiceList({ sites, loading }: ServiceListProps): ReactNode {
                       />
                       <span className="font-semibold">{site.name}</span>
                       <a
-                        href={publicUrl}
+                        href={site.url}
                         target="_blank"
                         rel="noreferrer"
                         aria-label={`Open ${site.name}`}
@@ -57,7 +55,7 @@ export function ServiceList({ sites, loading }: ServiceListProps): ReactNode {
                       </a>
                     </div>
                     <p className="mt-1 font-mono text-xs text-muted-foreground">
-                      {publicUrl}
+                      {site.url}
                     </p>
                   </div>
 
