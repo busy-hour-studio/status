@@ -17,10 +17,12 @@
 name: Static Site CI
 on:
   push:
+    branches: [main]
     paths:
-      - "assets/**"
-  schedule:
-    - cron: "0 1 * * *"
+      - "src/**"
+      - "public/**"
+      - "index.html"
+      - "package.json"
   repository_dispatch:
     types: [static_site]
   workflow_dispatch:
@@ -51,17 +53,17 @@ jobs:
         with:
           ref: ${{ github.head_ref || github.ref_name }}
           token: ${{ steps.app_token.outputs.token || secrets.GH_PAT || github.token }}
-      - name: Generate site
-        uses: upptime/uptime-monitor@v1.46.5
-        with:
-          command: "site"
-        env:
-          GH_PAT: ${{ steps.app_token.outputs.token || secrets.GH_PAT || github.token }}
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+      - name: Install dependencies
+        run: bun install
+      - name: Build status page
+        run: bun run build
       - uses: peaceiris/actions-gh-pages@v4
         name: GitHub Pages Deploy
         with:
           github_token: ${{ steps.app_token.outputs.token || secrets.GH_PAT || github.token }}
-          publish_dir: "site/status-page/__sapper__/export/"
+          publish_dir: "dist"
           force_orphan: "false"
           user_name: "Upptime Bot"
           user_email: "73812536+upptime-bot@users.noreply.github.com"
