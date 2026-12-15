@@ -1,0 +1,47 @@
+# Change these first
+owner: busy-hour-studio # Your GitHub organization or username, where this repository lives
+repo: status # The name of this repository
+user-agent: busyhour-status
+
+sites:
+  - name: BusyHour API
+    url: https://api.busyhour.id/healthz/live
+    icon: https://busyhour.id/favicon.svg
+  - name: BusyHour Website
+    url: https://busyhour.id
+    icon: https://busyhour.id/favicon.svg
+  - name: BusyHour Docs
+    url: https://docs.busyhour.id
+    icon: https://busyhour.id/favicon.svg
+  - name: BusyHour Console
+    url: https://console.busyhour.id
+    icon: https://busyhour.id/favicon.svg
+
+status-website:
+  cname: status.busyhour.id
+  name: BusyHour Status
+  logoUrl: https://busyhour.id/favicon.svg
+  favicon: https://busyhour.id/favicon.svg
+  theme: dark
+  customHeadHtml: |
+    <style>
+      :root {
+        --accent: #0d9488;
+        --link-color: #14b8a6;
+      }
+      a { color: #14b8a6; }
+      nav a.active, nav a:hover { border-color: #0d9488; }
+    </style>
+  introTitle: "**BusyHour** System Status"
+  introMessage: "Live uptime and response-time monitoring for the BusyHour API, Website, Docs, and Console."
+  navbar:
+    - title: Status
+      href: /
+    - title: Website
+      href: https://busyhour.id
+    - title: Docs
+      href: https://docs.busyhour.id
+    - title: Console
+      href: https://console.busyhour.id
+    - title: GitHub
+      href: https://github.com/$OWNER/$REPO
