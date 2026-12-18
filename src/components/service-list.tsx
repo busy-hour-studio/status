@@ -1,11 +1,6 @@
 import { ExternalLink } from "lucide-react";
-import { type ReactNode, useState } from "react";
-import {
-  GRAPH_BASE_URL,
-  GRAPH_RANGES,
-  type GraphRange,
-  type SiteSummary,
-} from "../lib/status.ts";
+import type { ReactNode } from "react";
+import type { SiteSummary } from "../lib/status.ts";
 
 interface ServiceListProps {
   sites: readonly SiteSummary[];
@@ -13,9 +8,6 @@ interface ServiceListProps {
 }
 
 export function ServiceList({ sites, loading }: ServiceListProps): ReactNode {
-  const [expandedSlug, setExpandedSlug] = useState<string | null>(null);
-  const [graphRange, setGraphRange] = useState<GraphRange>("week");
-
   return (
     <section className="space-y-3">
       <p className="kicker">Monitored Services</p>
@@ -29,7 +21,6 @@ export function ServiceList({ sites, loading }: ServiceListProps): ReactNode {
         <div className="space-y-3">
           {sites.map((site) => {
             const isUp = site.status === "up";
-            const isExpanded = expandedSlug === site.slug;
 
             return (
               <div key={site.slug} className="surface overflow-hidden">
@@ -87,43 +78,8 @@ export function ServiceList({ sites, loading }: ServiceListProps): ReactNode {
                     >
                       {isUp ? "Operational" : "Down"}
                     </span>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setExpandedSlug(isExpanded ? null : site.slug)
-                      }
-                      className="text-xs font-medium text-brand-strong hover:underline"
-                    >
-                      {isExpanded ? "Hide graph" : "Graph"}
-                    </button>
                   </div>
                 </div>
-
-                {isExpanded && (
-                  <div className="border-t border-border bg-muted p-4">
-                    <div className="mb-3 flex items-center justify-end gap-1.5">
-                      {GRAPH_RANGES.map((range) => (
-                        <button
-                          key={range.id}
-                          type="button"
-                          onClick={() => setGraphRange(range.id)}
-                          className={`rounded-md border px-2 py-0.5 text-[11px] font-medium transition-colors ${
-                            graphRange === range.id
-                              ? "border-brand bg-brand/15 text-brand-strong"
-                              : "border-border bg-card text-muted-foreground hover:text-foreground"
-                          }`}
-                        >
-                          {range.label}
-                        </button>
-                      ))}
-                    </div>
-                    <img
-                      src={`${GRAPH_BASE_URL}/${site.slug}/response-time-${graphRange}.png`}
-                      alt={`${site.name} ${graphRange} response time`}
-                      className="mx-auto max-h-56 w-auto rounded"
-                    />
-                  </div>
-                )}
               </div>
             );
           })}

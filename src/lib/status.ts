@@ -4,9 +4,6 @@ export const SUMMARY_URL =
 export const ISSUES_URL =
   "https://api.github.com/repos/busy-hour-studio/status/issues?state=all&labels=status&per_page=10";
 
-export const GRAPH_BASE_URL =
-  "https://raw.githubusercontent.com/busy-hour-studio/status/main/graphs";
-
 export interface SiteSummary {
   name: string;
   url: string;
@@ -37,15 +34,6 @@ export interface OverallStatus {
   headline: string;
   downCount: number;
 }
-
-export type GraphRange = "day" | "week" | "month" | "year";
-
-export const GRAPH_RANGES: readonly { id: GraphRange; label: string }[] = [
-  { id: "day", label: "24h" },
-  { id: "week", label: "7d" },
-  { id: "month", label: "30d" },
-  { id: "year", label: "1y" },
-];
 
 /** Formats an incident duration between `startIso` and `endIso` (e.g. `12m`, `1h 20m`). */
 export function formatDuration(startIso: string, endIso: string): string | null {
